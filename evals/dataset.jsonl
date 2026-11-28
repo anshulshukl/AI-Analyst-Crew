@@ -1,0 +1,10 @@
+{"company": "Infosys", "expected": {"founded": ["1981"], "hq": ["Bengaluru", "Bangalore"], "founder": ["Narayana Murthy"]}}
+{"company": "Wipro", "expected": {"founded": ["1945"], "hq": ["Bengaluru", "Bangalore"], "founder": ["Premji", "Azim Premji", "Mohamed Hasham Premji"]}}
+{"company": "Flipkart", "expected": {"founded": ["2007"], "hq": ["Bengaluru", "Bangalore"], "founder": ["Sachin Bansal", "Binny Bansal"]}}
+{"company": "Razorpay", "expected": {"founded": ["2014", "2013"], "hq": ["Bengaluru", "Bangalore"], "founder": ["Harshil Mathur", "Shashank Kumar"]}}
+{"company": "Zoho", "expected": {"founded": ["1996"], "hq": ["Chennai", "Austin"], "founder": ["Sridhar Vembu", "Tony Thomas"]}}
+{"company": "Nvidia", "expected": {"founded": ["1993"], "hq": ["Santa Clara"], "founder": ["Jensen Huang", "Chris Malachowsky", "Curtis Priem"]}}
+{"company": "Microsoft", "expected": {"founded": ["1975"], "hq": ["Redmond"], "founder": ["Bill Gates", "Paul Allen"]}}
+{"company": "Spotify", "expected": {"founded": ["2006"], "hq": ["Stockholm"], "founder": ["Daniel Ek", "Martin Lorentzon"]}}
+{"company": "Airbnb", "expected": {"founded": ["2008", "2007"], "hq": ["San Francisco"], "founder": ["Brian Chesky", "Joe Gebbia", "Nathan Blecharczyk"]}}
+{"company": "TCS", "expected": {"founded": ["1968"], "hq": ["Mumbai"], "founder": ["Tata", "F. C. Kohli", "J. R. D. Tata"]}}
