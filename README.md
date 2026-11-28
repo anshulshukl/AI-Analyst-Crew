@@ -2,8 +2,8 @@
 
 > A multi-agent company research system built with LangGraph that plans, searches the web in parallel, writes cited executive briefs, self-critiques with deterministic + LLM-as-judge guardrails, and benchmarks accuracy across 10 companies.
 
-<!-- Replace this placeholder with your 2-minute demo GIF or video link -->
-![Demo Placeholder](docs/demo-placeholder.gif)
+![AI Analyst Crew Demo](docs/demo-screenshot.png)
+*Live Streamlit dashboard showing an end-to-end research run (`Infosys`), critic rubric scoring (`8.5 / 10` after 1 revision), and per-agent token/latency observability.*
 
 ---
 

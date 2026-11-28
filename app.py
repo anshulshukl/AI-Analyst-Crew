@@ -8,19 +8,23 @@ from analyst.config import Settings
 from analyst.guardrails import InputValidationError
 from analyst.graph import run_analysis
 
-st.set_page_config(page_title="AI Analyst Crew", layout="wide")
+st.set_page_config(page_title="AI Analyst Crew", page_icon=":bar_chart:", layout="wide")
 st.title("AI Analyst Crew")
-st.caption("Multi-agent company research with critic review, guardrails, and observability")
+st.caption("Multi-agent company research with critic loop, deterministic guardrails, and observability")
 
 with st.sidebar:
     st.header("Configuration")
-    provider = st.selectbox("LLM Provider", ["groq", "gemini", "ollama", "mock"], index=3)
+    provider = st.selectbox("LLM Provider", ["mock", "groq", "gemini", "ollama"], index=0)
     model = st.text_input("Model override (optional)", value="")
     max_revisions = st.slider("Max Critic Revisions", min_value=0, max_value=3, value=2)
 
-company = st.text_input("Company name", placeholder="e.g. Infosys")
+col_input, col_btn = st.columns([4, 1], vertical_alignment="bottom")
+with col_input:
+    company = st.text_input("Company name", value="Infosys", placeholder="e.g. Infosys")
+with col_btn:
+    run_clicked = st.button("Run Analyst Crew", type="primary", use_container_width=True)
 
-if st.button("Run Analyst Crew", type="primary") and company:
+if run_clicked and company:
     try:
         settings = Settings.from_env(
             provider=provider,
@@ -38,19 +42,21 @@ if st.button("Run Analyst Crew", type="primary") and company:
         summary = result["trace_summary"]
         critique = state["critique"]
 
-        col_report, col_meta = st.columns([2, 1])
+        m1, m2, m3, m4, m5 = st.columns(5)
+        m1.metric("Critic Score", f"{critique.get('overall', 0.0)} / 10")
+        m2.metric("Status", state["status"].upper())
+        m3.metric("Revisions", state["revision"])
+        m4.metric("Total Tokens", f"{summary['total_tokens']:,}")
+        m5.metric("Wall Time", f"{summary['wall_time_s']:.2f}s")
+
+        st.divider()
+        col_report, col_meta = st.columns([3, 2], gap="large")
         with col_report:
             st.markdown(state["report"])
         with col_meta:
-            st.subheader("Critic Evaluation")
-            st.metric("Overall Score", f"{critique.get('overall', 0.0)} / 10")
-            st.metric("Status", state["status"])
-            st.metric("Revisions", state["revision"])
+            st.subheader("Critic Rubric Scores")
             if critique.get("scores"):
                 st.json(critique["scores"])
-
-            st.subheader("Observability Summary")
-            st.metric("Total Tokens", summary["total_tokens"])
-            st.metric("Wall Time (s)", summary["wall_time_s"])
-            st.metric("Total Cost ($)", f"{summary['total_cost_usd']:.6f}")
-            st.dataframe(summary["by_agent"])
+            st.subheader("Per-Agent Observability")
+            st.dataframe(summary["by_agent"], use_container_width=True)
+            st.caption(f"Run ID: `{result['run_id']}` | Cost: `${summary['total_cost_usd']:.6f}`")
